@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snowball Showdown checklist</title>
+  <meta name="description" content="Track your Twitch drops, daily icebreaker rewards and capes for Minecraft's Snowball Showdown event.">
+  <link rel="icon" href="img/favicon.svg">
+  <link rel="stylesheet" href="mc.css/index.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Snowball Showdown checklist</h1>
+      <p id="time"></p>
+      <progress id="bar" value="0" max="33" aria-labelledby="total"></progress>
+      <p id="total"></p>
+      <p id="storage-warning" role="alert" hidden>This browser is blocking storage, so your progress won't be saved.</p>
+      <noscript><p>This checklist needs JavaScript to run.</p></noscript>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>Stream drops</h2>
+      <p id="drops-left"></p>
+      <ul id="drops"></ul>
+
+      <h3>How stream drops work</h3>
+      <ol>
+        <li>Sign in and watch a live Minecraft stream that has drops enabled. The 15 minutes can be spread over several streams, but each coach's reward only counts on that coach's channel.</li>
+        <li>Claim the reward to get your code. On Twitch, look in your <a href="https://www.twitch.tv/drops/inventory">drops inventory</a>.</li>
+        <li>Redeem the code at <a href="https://www.minecraft.net/redeem">minecraft.net/redeem</a> by March 31, 2027, 11:59 PM PT. Supplies are limited.</li>
+      </ol>
+      <p>Watch time stops counting on January 2, 2027, 11:59 PM PT.</p>
+    </section>
+
+    <section>
+      <h2>Daily icebreaker rewards</h2>
+      <div class="field">
+        <label for="team">Show items for</label>
+        <span class="mc-input">
+          <select id="team">
+            <option value="">All teams</option>
+            <option>Arctic Allays</option>
+            <option>Frosty Foxes</option>
+            <option>Frozen Frostbites</option>
+          </select>
+        </span>
+      </div>
+      <div class="field">
+        <label for="count">Icebreakers completed (of 56)</label>
+        <span class="mc-input"><input id="count" type="number" inputmode="numeric" min="0" max="56" value="0"></span>
+      </div>
+      <div id="days"></div>
+    </section>
+
+    <section>
+      <h2>Capes</h2>
+      <p>Wearable in Bedrock and Java. Your own team's cape comes first, at 15 icebreakers. You get a second at 30 and all three at 45.</p>
+      <ul id="capes"></ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Progress is saved in this browser only.</p>
+    <button id="reset" class="mc-button" type="button">Clear progress</button>
+    <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+    <p>Event details and reward images from the <a href="https://minecraft.wiki/w/Snowball_Showdown">Minecraft Wiki</a> and <a href="https://www.minecraft.net/en-us/article/snowball-showdown">Minecraft.net</a>, checked December 26, 2026. Styled with <a href="https://app.unpkg.com/@klashdevelopment/mc.css@1.0.3">mc.css</a>.</p>
+  </footer>
+
+  <dialog id="reset-dialog" aria-labelledby="reset-question">
+    <p id="reset-question"></p>
+    <div class="buttons">
+      <button id="reset-cancel" class="mc-button" type="button" autofocus>Keep it</button>
+      <button id="reset-confirm" class="mc-button" type="button">Clear progress</button>
+    </div>
+  </dialog>
+</body>
+</html>
